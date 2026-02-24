@@ -31,9 +31,10 @@ jobs:
         uses: cypress-io/github-action@v7
         with:
           build: npm run development
-          start: npx http-server public -p 8080
+          start: npx http-server public -p 8080 -c-1
           wait-on: 'http://localhost:8080'
           config: baseUrl=http://localhost:8080
+          browser: chrome
         env:
           MIX_WEB_URL: http://localhost:8080
           MIX_APP_URL: http://localhost:8080/tracker
